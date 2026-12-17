@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "maxEvidenceBytes": 65536,
+  "profiles": {
+    "ci": {
+      "sourceDirectory": "examples/demo/input",
+      "stageDirectory": "artifacts/upload/ci",
+      "files": {
+        "checks.json": {
+          "type": "object",
+          "properties": {
+            "status": {"type": "string", "enum": ["PASS", "FAIL"]},
+            "checks": {"type": "integer", "minimum": 0, "maximum": 10000},
+            "sourceCommit": {"type": "string", "format": "git-sha"}
+          }
+        }
+      }
+    }
+  },
+  "workflowUploads": {}
+}

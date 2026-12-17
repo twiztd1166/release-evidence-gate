@@ -1,0 +1,18 @@
+# Syntax fixture only. This nested file is not an active repository workflow.
+# A real consumer must run the gate before upload and fail the job on nonzero exit.
+name: Synthetic upload fixture
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  example:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: synthetic-evidence
+          path: artifacts/upload/ci/checks.json
+          if-no-files-found: error
+          include-hidden-files: false
+          overwrite: false
+          retention-days: 7

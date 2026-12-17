@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "release-evidence-gate"
+version = "0.1.0"
+description = "Explicit-schema JSON evidence staging and GitHub artifact upload policy checks"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Anthony Beckner"}]
+requires-python = ">=3.11"
+dependencies = ["PyYAML==6.0.5"]
+
+[project.urls]
+Repository = "https://github.com/twiztd1166/release-evidence-gate"
+Issues = "https://github.com/twiztd1166/release-evidence-gate/issues"
+
+[project.scripts]
+evidence-gate = "release_evidence_gate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
